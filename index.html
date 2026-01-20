@@ -1,0 +1,1674 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>T4L5 Boss Battle - Chandragupta & Kautilya</title>
+  <style>
+    :root{
+      --font: "OpenDyslexic","Lexend","Atkinson Hyperlegible","Verdana","Arial",sans-serif;
+      --base: 18px;
+      --lh: 1.9;
+      --bg:#fbf7ef;
+      --fg:#1b1b1b;
+      --muted:#4a4a4a;
+      --card:#fff;
+      --border:#e3dccf;
+      --accent:#2b6cb0;
+      --radius:14px;
+      --shadow:0 2px 12px rgba(0,0,0,.06);
+      --ring:3px solid rgba(43,108,176,.35);
+    }
+    [data-theme="contrast"]{
+      --bg:#0b0b0b; --fg:#f2f2f2; --muted:#d0d0d0; --card:#151515; --border:#2c2c2c; --accent:#63b3ed;
+      --shadow:none; --ring:3px solid rgba(99,179,237,.55);
+    }
+    html,body{
+      height:100%; margin:0; background:var(--bg); color:var(--fg);
+      font-family:var(--font); font-size:var(--base); line-height:var(--lh);
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    .wrap{max-width:1000px;margin:0 auto;padding:18px;}
+    header,.card{
+      background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+      box-shadow:var(--shadow); padding:16px; margin-top:14px;
+    }
+    header{margin-top:0;}
+    h1{margin:0;font-size:1.25rem}
+    h2{margin:0;font-size:1.1rem}
+    .sub{color:var(--muted);font-size:.95rem;margin-top:6px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;align-items:end}
+    .ctrl{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px}
+    label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+
+    /* ✅ width:100% only for text-like inputs (not radios) */
+    input:not([type="radio"]):not([type="checkbox"]),
+    select,
+    textarea{
+      width:100%;
+      font:inherit;
+      color:var(--fg);
+      background:transparent;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:10px;
+      outline:none;
+    }
+    textarea{min-height:90px;resize:vertical}
+    input:focus,select:focus,textarea:focus,button:focus{outline:var(--ring);outline-offset:2px}
+    .span3{grid-column:span 3}
+    .span6{grid-column:span 6}
+    .span12{grid-column:span 12}
+
+    .btn{
+      appearance:none; border:1px solid var(--border); background:var(--card); color:var(--fg);
+      border-radius:12px; padding:10px 12px; cursor:pointer; font:inherit;
+      box-shadow:var(--shadow); display:inline-flex; gap:8px; align-items:center; justify-content:center
+    }
+    .btn.primary{background:var(--accent);color:#fff;border-color:transparent;box-shadow:none}
+    .btn.small{padding:7px 10px;font-size:.95rem;box-shadow:none}
+    .btn.icon{padding:7px 10px;font-size:.95rem;box-shadow:none}
+
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center; background:rgba(43,108,176,.10);
+      border:1px solid rgba(43,108,176,.18); color:var(--accent); border-radius:999px; padding:6px 10px; font-size:.9rem;
+    }
+    .notice{
+      border-left:5px solid var(--accent); padding:10px 12px; border-radius:12px;
+      background:rgba(43,108,176,.08); border:1px solid rgba(43,108,176,.18); margin-top:10px
+    }
+    [dir="rtl"] .notice{border-left:none;border-right:5px solid var(--accent);}
+
+    .chunk{
+      background:rgba(0,0,0,.03); border:1px dashed var(--border); border-radius:12px; padding:12px; margin:10px 0 12px
+    }
+    [data-theme="contrast"] .chunk{background:rgba(255,255,255,.06)}
+    .q{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+    .q:first-of-type{border-top:none;padding-top:0;margin-top:0}
+
+    .qTop{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+    .qTop strong{display:block}
+    .qTop .row{justify-content:flex-end}
+
+    .choices{display:grid;gap:8px;margin-top:10px}
+    .choice{
+      display:flex; gap:10px; align-items:flex-start;
+      border:1px solid var(--border); border-radius:12px; padding:10px; cursor:pointer
+    }
+    .choice input[type="radio"], .choice input[type="checkbox"]{
+      width:auto !important; padding:0 !important; border:none !important; background:transparent !important;
+      flex:0 0 auto; margin-top:3px;
+    }
+    .choice:hover{border-color:rgba(43,108,176,.35)}
+
+    .navRow{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+    progress{width:100%;height:14px;border-radius:999px;overflow:hidden}
+    progress::-webkit-progress-bar{background:rgba(0,0,0,.06)}
+    progress::-webkit-progress-value{background:var(--accent)}
+
+    .result{
+      border-radius:12px; padding:10px 12px; border:1px solid var(--border); background:rgba(0,0,0,.03);
+      margin-top:10px
+    }
+    [data-theme="contrast"] .result{background:rgba(255,255,255,.06)}
+
+    body[data-focus="on"] .step:not([data-active="true"]){display:none}
+    body[data-focus="on"] #allStepsHint{display:none}
+
+    [dir="rtl"] body, [dir="rtl"] .wrap{direction:rtl}
+    [dir="rtl"] .row{flex-direction:row-reverse}
+    [dir="rtl"] .navRow{flex-direction:row-reverse}
+    [dir="rtl"] .qTop{flex-direction:row-reverse}
+    [dir="rtl"] .choice{flex-direction:row-reverse}
+
+    @media (max-width: 860px){
+      .grid{grid-template-columns:repeat(6,1fr)}
+      .span3{grid-column:span 3}
+      .span6,.span12{grid-column:span 6}
+    }
+    @media (max-width: 520px){
+      .grid{grid-template-columns:repeat(1,1fr)}
+      .span3,.span6,.span12{grid-column:span 1}
+    }
+  </style>
+</head>
+
+<body data-focus="on" data-theme="paper">
+  <div class="wrap">
+    <header>
+      <div class="row" style="justify-content:space-between;align-items:flex-start;">
+        <div>
+          <h1 id="title"></h1>
+          <div class="sub" id="subtitle"></div>
+        </div>
+        <div class="pill">Progress: <span id="pct">0%</span></div>
+      </div>
+
+      <div class="grid" style="margin-top:12px;">
+        <div class="ctrl span3">
+          <label for="lang" id="langLabel"></label>
+          <select id="lang">
+            <option value="en" selected>English</option>
+            <option value="es">Español</option>
+            <option value="sq">Shqip (Albanian)</option>
+            <option value="ar">العربية (Arabic)</option>
+            <option value="ko">한국어 (Korean)</option>
+          </select>
+        </div>
+
+        <div class="ctrl span3">
+          <label for="fontMode" id="fontLabel"></label>
+          <select id="fontMode">
+            <option value="dys" selected>Dyslexia-friendly</option>
+            <option value="sys">System</option>
+          </select>
+        </div>
+
+        <div class="ctrl span3">
+          <label for="size" id="sizeLabel"></label>
+          <input id="size" type="range" min="16" max="26" value="18" />
+        </div>
+
+        <div class="ctrl span3">
+          <label for="spacing" id="spacingLabel"></label>
+          <input id="spacing" type="range" min="14" max="26" value="19" />
+        </div>
+
+        <div class="ctrl span3">
+          <label id="focusLabel"></label>
+          <button class="btn small" id="focusBtn" aria-pressed="true" type="button">On</button>
+        </div>
+
+        <div class="ctrl span3">
+          <label id="contrastLabel"></label>
+          <button class="btn small" id="contrastBtn" aria-pressed="false" type="button">Off</button>
+        </div>
+
+        <div class="ctrl span6">
+          <label id="voiceLabel"></label>
+          <div class="notice" id="voiceNote"></div>
+        </div>
+
+        <div class="ctrl span12">
+          <label id="progressLabel"></label>
+          <progress id="bar" max="100" value="0"></progress>
+          <div class="sub" id="allStepsHint" style="margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <div class="notice" id="turnInBox"></div>
+    </header>
+
+    <main id="steps"></main>
+
+    <div class="card" id="finishCard">
+      <div class="row" style="justify-content:space-between;align-items:flex-start;">
+        <h2 id="finishTitle"></h2>
+        <div class="pill" id="scorePill">Score: —</div>
+      </div>
+
+      <div class="result" id="finishMsg"></div>
+
+      <div class="row" style="margin-top:10px;">
+        <div class="pill" id="gradePill"></div>
+        <div class="pill" id="correctPill"></div>
+      </div>
+
+      <div class="navRow">
+        <button class="btn" id="saveBtn" type="button"></button>
+        <button class="btn" id="loadBtn" type="button"></button>
+        <button class="btn" id="resetBtn" type="button"></button>
+        <button class="btn primary" id="certBtn" type="button" disabled></button>
+        <button class="btn" id="copyEmailBtn" type="button" disabled></button>
+      </div>
+
+      <div class="sub" style="margin-top:10px;" id="saveHint"></div>
+    </div>
+  </div>
+
+  <script>
+    /***********************
+     * UI strings + speech langs
+     ***********************/
+    const LANG_META = {
+      en: { htmlLang:"en", dir:"ltr", tts:"en-US" },
+      es: { htmlLang:"es", dir:"ltr", tts:"es-ES" },
+      sq: { htmlLang:"sq", dir:"ltr", tts:"sq-AL" },
+      ar: { htmlLang:"ar", dir:"rtl", tts:"ar-SA" },
+      ko: { htmlLang:"ko", dir:"ltr", tts:"ko-KR" },
+    };
+
+    const UI = {
+      en: {
+        title: "Topic 4 Lesson 5 Boss Battle: Chandragupta & Kautilya",
+        subtitle: "Finish → see score + letter grade → generate certificate → save to Drive → share link",
+        language: "Language",
+        font: "Font",
+        size: "Text size",
+        spacing: "Line spacing",
+        focus: "Focus mode (ADHD)",
+        contrast: "High contrast",
+        voice: "Read aloud / Voice answers",
+        voiceNote: "<div><strong>Read Aloud:</strong> use “Read step aloud” or the 🔊 button on a question.</div><div><strong>Voice Answer:</strong> mic asks permission (best in Chrome).</div>",
+        progress: "Progress",
+        hint: "(Teacher view) Focus mode hides other steps. Toggle it off for full view.",
+        readStep: "Read step aloud",
+        stop: "Stop",
+        readQ: "Read question",
+        next: "Next",
+        back: "Back",
+        mic: "Speak (mic)",
+        micStop: "Stop mic",
+        type: "Type your answer",
+        notReady: "Answer everything to unlock your score and certificate.",
+        ready: "Done. You can generate your certificate now.",
+        saved: "Saved on this device.",
+        loaded: "Loaded from this device.",
+        reset: "Reset complete.",
+        needChrome: "Voice typing not supported here. Use Chrome or type.",
+        finishTitle: "Finish",
+        score: (s,m) => `Score: ${s}/${m}`,
+        correct: (s,m) => `Correct: ${s} of ${m}`,
+        letter: (g) => `Letter Grade: ${g}`,
+        save: "Save",
+        load: "Load",
+        resetBtn: "Reset",
+        cert: "Generate Certificate",
+        copyEmail: "Copy Email Text",
+        saveHint: "Save/Load works on this device/browser only.",
+        turnIn: `
+          <strong>Turn-in Directions (after you generate your certificate):</strong>
+          <ol style="margin:8px 0 0 20px;">
+            <li>Generate your certificate.</li>
+            <li>Save it as a PDF: <strong>Print → Save as PDF</strong>.</li>
+            <li>Upload the PDF to Google Drive.</li>
+            <li>Right click the PDF → <strong>Get link</strong> → set to <strong>Anyone in PCCSK with link</strong> (or your teacher’s setting).</li>
+            <li>Email your teacher: <strong>jason.slaughter@pccsk12.com</strong> with the link — OR show it during class.</li>
+          </ol>
+        `,
+        emailTemplate: (name, hour, score, max, grade) =>
+`Subject: Boss Battle Certificate Link - ${name} (${hour})
+
+Hi Mr. Slaughter,
+
+NAME: ${name}
+HOUR: ${hour}
+SCORE: ${score}/${max}
+LETTER GRADE: ${grade}
+
+DRIVE LINK (paste your shared link here): ________________________
+
+Thank you,
+${name}`
+      },
+
+      es: {
+        title: "Batalla Final T4L5: Chandragupta y Kautilya",
+        subtitle: "Termina → ver puntaje + calificación → generar certificado → guardar en Drive → compartir enlace",
+        language: "Idioma",
+        font: "Fuente",
+        size: "Tamaño de texto",
+        spacing: "Espaciado de línea",
+        focus: "Modo enfoque (TDAH)",
+        contrast: "Alto contraste",
+        voice: "Lectura en voz alta / Respuestas por voz",
+        voiceNote: "<div><strong>Lectura:</strong> usa “Leer la sección” o el botón 🔊 en una pregunta.</div><div><strong>Voz:</strong> el micrófono pide permiso (mejor en Chrome).</div>",
+        progress: "Progreso",
+        hint: "(Vista del maestro) El modo enfoque oculta otras secciones.",
+        readStep: "Leer la sección",
+        stop: "Detener",
+        readQ: "Leer pregunta",
+        next: "Siguiente",
+        back: "Atrás",
+        mic: "Hablar (mic)",
+        micStop: "Detener mic",
+        type: "Escribe tu respuesta",
+        notReady: "Responde todo para ver tu puntaje y certificado.",
+        ready: "Listo. Ya puedes generar tu certificado.",
+        saved: "Guardado en este dispositivo.",
+        loaded: "Cargado desde este dispositivo.",
+        reset: "Reinicio completo.",
+        needChrome: "La voz no funciona aquí. Usa Chrome o la escritura.",
+        finishTitle: "Final",
+        score: (s,m) => `Puntaje: ${s}/${m}`,
+        correct: (s,m) => `Correctas: ${s} de ${m}`,
+        letter: (g) => `Calificación: ${g}`,
+        save: "Guardar",
+        load: "Cargar",
+        resetBtn: "Reiniciar",
+        cert: "Generar certificado",
+        copyEmail: "Copiar texto de email",
+        saveHint: "Guardar/Cargar solo funciona en este dispositivo/navegador.",
+        turnIn: `
+          <strong>Instrucciones para entregar (después del certificado):</strong>
+          <ol style="margin:8px 0 0 20px;">
+            <li>Genera tu certificado.</li>
+            <li>Guárdalo como PDF: <strong>Imprimir → Guardar como PDF</strong>.</li>
+            <li>Sube el PDF a Google Drive.</li>
+            <li>Clic derecho → <strong>Obtener enlace</strong> → <strong>Cualquiera en PCCSK con el enlace</strong>.</li>
+            <li>Envía el enlace a: <strong>jason.slaughter@pccsk12.com</strong> — o muéstralo en clase.</li>
+          </ol>
+        `,
+        emailTemplate: (name, hour, score, max, grade) =>
+`Asunto: Enlace del Certificado - ${name} (${hour})
+
+Hola Sr. Slaughter,
+
+NOMBRE: ${name}
+HORA: ${hour}
+PUNTAJE: ${score}/${max}
+CALIFICACIÓN: ${grade}
+
+ENLACE DE DRIVE (pega tu enlace aquí): ________________________
+
+Gracias,
+${name}`
+      },
+
+      sq: {
+        title: "Beteja Finale T4L5: Chandragupta & Kautilya",
+        subtitle: "Përfundo → shiko rezultatin + notën → gjenero certifikatën → ruaje në Drive → dërgo lidhjen",
+        language: "Gjuha",
+        font: "Shkronjat",
+        size: "Madhësia e tekstit",
+        spacing: "Hapësira e rreshtave",
+        focus: "Modaliteti fokus (ADHD)",
+        contrast: "Kontrast i lartë",
+        voice: "Lexim me zë / Përgjigje me zë",
+        voiceNote: "<div><strong>Lexo me zë:</strong> përdor “Lexo seksionin” ose butonin 🔊 te pyetja.</div><div><strong>Përgjigje me zë:</strong> mikrofoni kërkon leje (më mirë në Chrome).</div>",
+        progress: "Përparimi",
+        hint: "(Pamja e mësuesit) Modaliteti fokus fsheh seksionet e tjera.",
+        readStep: "Lexo seksionin",
+        stop: "Ndalo",
+        readQ: "Lexo pyetjen",
+        next: "Tjetra",
+        back: "Mbrapa",
+        mic: "Fol (mic)",
+        micStop: "Ndalo mic",
+        type: "Shkruaj përgjigjen",
+        notReady: "Përgjigju gjithçkaje për të parë rezultatin dhe certifikatën.",
+        ready: "Gati. Mund të gjenerosh certifikatën tani.",
+        saved: "U ruajt në këtë pajisje.",
+        loaded: "U ngarkua nga kjo pajisje.",
+        reset: "U rivendos.",
+        needChrome: "Shkrimi me zë nuk punon këtu. Përdor Chrome ose shkruaj.",
+        finishTitle: "Përfundimi",
+        score: (s,m) => `Rezultati: ${s}/${m}`,
+        correct: (s,m) => `Saktë: ${s} nga ${m}`,
+        letter: (g) => `Nota: ${g}`,
+        save: "Ruaj",
+        load: "Ngarko",
+        resetBtn: "Rivendos",
+        cert: "Gjenero certifikatën",
+        copyEmail: "Kopjo tekstin e email-it",
+        saveHint: "Ruaj/Ngarko funksionon vetëm në këtë pajisje/shfletues.",
+        turnIn: `
+          <strong>Udhëzime për dorëzim (pas certifikatës):</strong>
+          <ol style="margin:8px 0 0 20px;">
+            <li>Gjenero certifikatën.</li>
+            <li>Ruaje si PDF: <strong>Print → Save as PDF</strong>.</li>
+            <li>Ngarko PDF-në në Google Drive.</li>
+            <li>Kliko me të djathtën → <strong>Get link</strong> → <strong>Anyone in PCCSK with link</strong>.</li>
+            <li>Dërgo lidhjen te: <strong>jason.slaughter@pccsk12.com</strong> — ose tregoje në klasë.</li>
+          </ol>
+        `,
+        emailTemplate: (name, hour, score, max, grade) =>
+`Subject: Boss Battle Certificate Link - ${name} (${hour})
+
+Hi Mr. Slaughter,
+
+NAME: ${name}
+HOUR: ${hour}
+SCORE: ${score}/${max}
+LETTER GRADE: ${grade}
+
+DRIVE LINK (paste your shared link here): ________________________
+
+Thank you,
+${name}`
+      },
+
+      ar: {
+        title: "معركة النهاية T4L5: تشاندرا جوبتا وكوتيليا",
+        subtitle: "أنهِ → شاهد الدرجة والحرف → أنشئ الشهادة → احفظها في درايف → أرسل الرابط",
+        language: "اللغة",
+        font: "الخط",
+        size: "حجم النص",
+        spacing: "تباعد الأسطر",
+        focus: "وضع التركيز (ADHD)",
+        contrast: "تباين عالٍ",
+        voice: "قراءة بصوت / إجابات بالصوت",
+        voiceNote: "<div><strong>القراءة:</strong> استخدم “اقرأ القسم” أو زر 🔊 داخل السؤال.</div><div><strong>الصوت:</strong> الميكروفون يطلب إذنًا (الأفضل في كروم).</div>",
+        progress: "التقدم",
+        hint: "(للمعلم) وضع التركيز يخفي الأقسام الأخرى.",
+        readStep: "اقرأ القسم",
+        stop: "إيقاف",
+        readQ: "اقرأ السؤال",
+        next: "التالي",
+        back: "السابق",
+        mic: "تحدث (mic)",
+        micStop: "إيقاف mic",
+        type: "اكتب إجابتك",
+        notReady: "أجب عن كل شيء لإظهار الدرجة والشهادة.",
+        ready: "تم. يمكنك إنشاء الشهادة الآن.",
+        saved: "تم الحفظ على هذا الجهاز.",
+        loaded: "تم التحميل من هذا الجهاز.",
+        reset: "تمت إعادة الضبط.",
+        needChrome: "الإملاء الصوتي غير مدعوم هنا. استخدم كروم أو اكتب.",
+        finishTitle: "النهاية",
+        score: (s,m) => `الدرجة: ${s}/${m}`,
+        correct: (s,m) => `الصحيح: ${s} من ${m}`,
+        letter: (g) => `التقدير: ${g}`,
+        save: "حفظ",
+        load: "تحميل",
+        resetBtn: "إعادة ضبط",
+        cert: "إنشاء شهادة",
+        copyEmail: "نسخ نص البريد",
+        saveHint: "الحفظ/التحميل يعمل على هذا الجهاز/المتصفح فقط.",
+        turnIn: `
+          <strong>تعليمات التسليم (بعد إنشاء الشهادة):</strong>
+          <ol style="margin:8px 0 0 20px;">
+            <li>أنشئ الشهادة.</li>
+            <li>احفظها PDF: <strong>طباعة → حفظ كـ PDF</strong>.</li>
+            <li>ارفع ملف PDF إلى Google Drive.</li>
+            <li>احصل على الرابط → اجعل المشاركة <strong>Anyone in PCCSK with link</strong>.</li>
+            <li>أرسل الرابط إلى: <strong>jason.slaughter@pccsk12.com</strong> أو اعرضه في الحصة.</li>
+          </ol>
+        `,
+        emailTemplate: (name, hour, score, max, grade) =>
+`Subject: Boss Battle Certificate Link - ${name} (${hour})
+
+Hi Mr. Slaughter,
+
+NAME: ${name}
+HOUR: ${hour}
+SCORE: ${score}/${max}
+LETTER GRADE: ${grade}
+
+DRIVE LINK (paste your shared link here): ________________________
+
+Thank you,
+${name}`
+      },
+
+      ko: {
+        title: "T4L5 보스 배틀: 찬드라굽타 & 카우틸리야",
+        subtitle: "완료 → 점수/등급 확인 → 인증서 생성 → 드라이브 저장 → 링크 공유",
+        language: "언어",
+        font: "글꼴",
+        size: "글자 크기",
+        spacing: "줄 간격",
+        focus: "집중 모드(ADHD)",
+        contrast: "고대비",
+        voice: "읽어주기 / 음성 답변",
+        voiceNote: "<div><strong>읽어주기:</strong> “섹션 읽기” 또는 질문의 🔊 버튼을 사용하세요.</div><div><strong>음성:</strong> 마이크 권한이 필요합니다(Chrome 권장).</div>",
+        progress: "진행률",
+        hint: "(교사용) 집중 모드는 다른 섹션을 숨깁니다.",
+        readStep: "섹션 읽기",
+        stop: "중지",
+        readQ: "질문 읽기",
+        next: "다음",
+        back: "이전",
+        mic: "말하기(마이크)",
+        micStop: "마이크 중지",
+        type: "답을 입력하세요",
+        notReady: "모든 문항에 답하면 점수와 인증서가 열립니다.",
+        ready: "완료! 인증서를 생성할 수 있습니다.",
+        saved: "이 기기에 저장되었습니다.",
+        loaded: "이 기기에서 불러왔습니다.",
+        reset: "초기화 완료.",
+        needChrome: "음성 입력이 지원되지 않습니다. Chrome을 사용하거나 입력하세요.",
+        finishTitle: "마무리",
+        score: (s,m) => `점수: ${s}/${m}`,
+        correct: (s,m) => `정답: ${s}/${m}`,
+        letter: (g) => `등급: ${g}`,
+        save: "저장",
+        load: "불러오기",
+        resetBtn: "초기화",
+        cert: "인증서 생성",
+        copyEmail: "이메일 텍스트 복사",
+        saveHint: "저장/불러오기는 이 기기/브라우저에서만 됩니다.",
+        turnIn: `
+          <strong>제출 안내(인증서 생성 후):</strong>
+          <ol style="margin:8px 0 0 20px;">
+            <li>인증서를 생성하세요.</li>
+            <li>PDF로 저장: <strong>인쇄 → PDF로 저장</strong>.</li>
+            <li>PDF를 Google Drive에 업로드하세요.</li>
+            <li>링크 받기 → <strong>Anyone in PCCSK with link</strong>로 설정.</li>
+            <li><strong>jason.slaughter@pccsk12.com</strong>로 링크를 보내거나 수업 중 보여주세요.</li>
+          </ol>
+        `,
+        emailTemplate: (name, hour, score, max, grade) =>
+`Subject: Boss Battle Certificate Link - ${name} (${hour})
+
+Hi Mr. Slaughter,
+
+NAME: ${name}
+HOUR: ${hour}
+SCORE: ${score}/${max}
+LETTER GRADE: ${grade}
+
+DRIVE LINK (paste your shared link here): ________________________
+
+Thank you,
+${name}`
+      },
+    };
+
+    /***********************
+     * Content (English baseline + translations)
+     * Note: exact phrasing can be adjusted later if you want it more simplified.
+     ***********************/
+    const STEPS = [
+      {
+        id: "studentInfo",
+        title: { en: "Student Info", es:"Información del estudiante", sq:"Të dhënat e nxënësit", ar:"بيانات الطالب", ko:"학생 정보" },
+        reading: {
+          en: "Type your first name, last name, and choose your class hour.",
+          es: "Escribe tu nombre, apellido y selecciona tu hora.",
+          sq: "Shkruaj emrin, mbiemrin dhe zgjidh orën e klasës.",
+          ar: "اكتب الاسم الأول واسم العائلة واختر الحصة.",
+          ko: "이름/성 입력 후 교시를 선택하세요."
+        },
+        questions: [
+          { id:"firstName", type:"text", required:true, prompt:{en:"First Name", es:"Nombre", sq:"Emri", ar:"الاسم الأول", ko:"이름"} },
+          { id:"lastName", type:"text", required:true, prompt:{en:"Last Name", es:"Apellido", sq:"Mbiemri", ar:"اسم العائلة", ko:"성"} },
+          { id:"hour", type:"select", required:true, prompt:{en:"Hour", es:"Hora", sq:"Ora", ar:"الحصة", ko:"교시"}, options:["1st","2nd","5th","6th"] }
+        ]
+      },
+
+      {
+        id: "mc_1_5",
+        title: { en:"Multiple Choice (1–5)", es:"Opción múltiple (1–5)", sq:"Zgjedhje e shumëfishtë (1–5)", ar:"اختيار من متعدد (1–5)", ko:"객관식(1–5)" },
+        reading: {
+          en:"Answer each question. Use read-aloud if needed.",
+          es:"Responde cada pregunta. Usa lectura si necesitas.",
+          sq:"Përgjigju çdo pyetjeje. Përdor leximin me zë nëse të duhet.",
+          ar:"أجب عن كل سؤال. استخدم القراءة بصوت إذا احتجت.",
+          ko:"각 문항에 답하세요. 필요하면 읽어주기를 사용하세요."
+        },
+        questions: [
+          { id:"Q1", type:"mc", required:true,
+            prompt:{
+              en:"1. Who was the leader of the rebel army that overthrew the king of Magadha in 321 BCE?",
+              es:"1. ¿Quién fue el líder del ejército rebelde que derrocó al rey de Magadha en 321 AEC?",
+              sq:"1. Kush ishte udhëheqësi i ushtrisë rebele që rrëzoi mbretin e Magadhës në vitin 321 p.e.s.?",
+              ar:"1. من كان قائد الجيش المتمرد الذي أطاح بملك ماغادا عام 321 قبل الميلاد؟",
+              ko:"1. 기원전 321년에 마가다의 왕을 무너뜨린 반란군의 지도자는 누구였나요?"
+            },
+            choices:{
+              en:["Chandragupta Maurya","Kautilya","Magadha","Greeks"],
+              es:["Chandragupta Maurya","Kautilya","Magadha","Griegos"],
+              sq:["Chandragupta Maurya","Kautilya","Magadha","Grekët"],
+              ar:["تشاندرا جوبتا موريا","كوتيليا","ماغادا","اليونانيون"],
+              ko:["찬드라굽타 마우리아","카우틸리야","마가다","그리스인"]
+            },
+            answerIndex:0
+          },
+          { id:"Q2", type:"mc", required:true,
+            prompt:{
+              en:"2. What role did Kautilya play in Chandragupta's rise to power?",
+              es:"2. ¿Qué papel tuvo Kautilya en el ascenso al poder de Chandragupta?",
+              sq:"2. Çfarë roli luajti Kautilya në ngritjen në pushtet të Chandragupta-s?",
+              ar:"2. ما الدور الذي لعبه كوتيليا في وصول تشاندرا جوبتا إلى الحكم؟",
+              ko:"2. 카우틸리야는 찬드라굽타의 권력 장악에 어떤 역할을 했나요?"
+            },
+            choices:{
+              en:["Military advisor","Tax collector","Emperor","Chief of the rebel army"],
+              es:["Asesor militar","Recaudador de impuestos","Emperador","Jefe del ejército rebelde"],
+              sq:["Këshilltar ushtarak","Mbledhës taksash","Perandor","Shefi i ushtrisë rebele"],
+              ar:["مستشار عسكري","جابي ضرائب","إمبراطور","قائد الجيش المتمرد"],
+              ko:["군사 고문","세금 징수원","황제","반란군 총사령관"]
+            },
+            answerIndex:0
+          },
+          { id:"Q3", type:"mc", required:true,
+            prompt:{
+              en:"3. What was Chandragupta's strategy to gain power?",
+              es:"3. ¿Cuál fue la estrategia de Chandragupta para obtener poder?",
+              sq:"3. Cila ishte strategjia e Chandragupta-s për të fituar pushtet?",
+              ar:"3. ما كانت استراتيجية تشاندرا جوبتا للحصول على السلطة؟",
+              ko:"3. 찬드라굽타가 권력을 얻기 위해 사용한 전략은 무엇이었나요?"
+            },
+            choices:{
+              en:["Attack Magadha from the southeast","Form alliances with other kingdoms","Take control of the northwest","Build a strong navy"],
+              es:["Atacar a Magadha desde el sureste","Formar alianzas con otros reinos","Tomar control del noroeste","Construir una marina fuerte"],
+              sq:["Të sulmonte Magadhën nga juglindja","Të bënte aleanca me mbretëri të tjera","Të merrte kontrollin e veriperëndimit","Të ndërtonte një flotë të fortë"],
+              ar:["مهاجمة ماغادا من الجنوب الشرقي","تكوين تحالفات مع ممالك أخرى","السيطرة على الشمال الغربي","بناء أسطول بحري قوي"],
+              ko:["남동쪽에서 마가다를 공격","다른 왕국들과 동맹 맺기","북서부를 장악하기","강력한 해군 만들기"]
+            },
+            answerIndex:2
+          },
+          { id:"Q4", type:"mc", required:true,
+            prompt:{
+              en:"4. What weapon did Chandragupta's men use in battle?",
+              es:"4. ¿Qué arma usaron los hombres de Chandragupta en batalla?",
+              sq:"4. Çfarë arme përdorën njerëzit e Chandragupta-s në betejë?",
+              ar:"4. ما السلاح الذي استخدمه رجال تشاندرا جوبتا في القتال؟",
+              ko:"4. 찬드라굽타의 병사들은 전투에서 어떤 무기를 사용했나요?"
+            },
+            choices:{
+              en:["Indian bow","Spears","Swords","Slingshots"],
+              es:["Arco indio","Lanzas","Espadas","Resorteras"],
+              sq:["Hark indian","Shtiza","Shpata","Llastiqe"],
+              ar:["قوس هندي","رماح","سيوف","مقاليع"],
+              ko:["인도식 활","창","검","새총"]
+            },
+            answerIndex:0
+          },
+          { id:"Q5", type:"mc", required:true,
+            prompt:{
+              en:"5. How did Chandragupta weaken Magadha before attacking its capital city?",
+              es:"5. ¿Cómo debilitó Chandragupta a Magadha antes de atacar su capital?",
+              sq:"5. Si e dobësoi Chandragupta Magadhën para se të sulmonte kryeqytetin?",
+              ar:"5. كيف أضعف تشاندرا جوبتا ماغادا قبل مهاجمة عاصمتها؟",
+              ko:"5. 찬드라굽타는 수도를 공격하기 전에 마가다를 어떻게 약화시켰나요?"
+            },
+            choices:{
+              en:["Attacked its borders","Sabotaged its food supply","Spread rumors about the king","Bribed the king's advisors"],
+              es:["Atacó sus fronteras","Saboteó su suministro de comida","Difundió rumores sobre el rey","Sobornó a los asesores del rey"],
+              sq:["Sulmoi kufijtë","Sabotoi furnizimin me ushqim","Përhapi thashetheme për mbretin","I korruptoi këshilltarët e mbretit"],
+              ar:["هاجم الحدود","خرّب إمدادات الطعام","نشر شائعات عن الملك","رشا مستشاري الملك"],
+              ko:["국경을 공격했다","식량 공급을 방해했다","왕에 대한 소문을 퍼뜨렸다","왕의 조언자들을 매수했다"]
+            },
+            answerIndex:1
+          },
+        ]
+      },
+
+      {
+        id: "mc_6_10",
+        title: { en:"Multiple Choice (6–10)", es:"Opción múltiple (6–10)", sq:"Zgjedhje e shumëfishtë (6–10)", ar:"اختيار من متعدد (6–10)", ko:"객관식(6–10)" },
+        reading: {
+          en:"Keep going.",
+          es:"Sigue.",
+          sq:"Vazhdo.",
+          ar:"تابع.",
+          ko:"계속하세요."
+        },
+        questions: [
+          { id:"Q6", type:"mc", required:true,
+            prompt:{
+              en:"6. After conquering Magadha, which regions did Chandragupta attack?",
+              es:"6. Después de conquistar Magadha, ¿qué regiones atacó Chandragupta?",
+              sq:"6. Pas pushtimit të Magadhës, cilat rajone sulmoi Chandragupta?",
+              ar:"6. بعد فتح ماغادا، أي مناطق هاجم تشاندرا جوبتا؟",
+              ko:"6. 마가다를 정복한 후 찬드라굽타는 어떤 지역들을 공격했나요?"
+            },
+            choices:{
+              en:["All of northern India","Southeastern India","Western India","None of the above"],
+              es:["Toda la India del norte","India del sureste","India del oeste","Ninguna de las anteriores"],
+              sq:["E gjithë India veriore","India juglindore","India perëndimore","Asnjë nga këto"],
+              ar:["كل شمال الهند","جنوب شرق الهند","غرب الهند","لا شيء مما سبق"],
+              ko:["북인도 전역","인도 남동부","인도 서부","위의 어느 것도 아님"]
+            },
+            answerIndex:0
+          },
+          { id:"Q7", type:"mc", required:true,
+            prompt:{
+              en:"7. What was the extent of the Maurya empire at its height?",
+              es:"7. ¿Cuál fue la extensión del imperio Maurya en su apogeo?",
+              sq:"7. Sa shtrihej Perandoria Maurya në kulmin e saj?",
+              ar:"7. ما مدى اتساع إمبراطورية موريا في أوجها؟",
+              ko:"7. 마우리아 제국은 전성기에 어느 정도까지 확장되었나요?"
+            },
+            choices:{
+              en:["Bay of Bengal to present-day Afghanistan","Arabian Sea to Bay of Bengal","Ganges River to Indus River","None of the above"],
+              es:["Bahía de Bengala hasta el Afganistán actual","Mar Arábigo hasta la Bahía de Bengala","Río Ganges hasta el Río Indo","Ninguna de las anteriores"],
+              sq:["Nga Gjiri i Bengalit deri te Afganistani i sotëm","Nga Deti Arabik deri te Gjiri i Bengalit","Nga lumi Ganges te lumi Indus","Asnjë nga këto"],
+              ar:["من خليج البنغال إلى أفغانستان الحالية","من بحر العرب إلى خليج البنغال","من نهر الغانج إلى نهر السند","لا شيء مما سبق"],
+              ko:["벵골만에서 오늘날 아프가니스탄까지","아라비아해에서 벵골만까지","갠지스강에서 인더스강까지","위의 어느 것도 아님"]
+            },
+            answerIndex:0
+          },
+          { id:"Q8", type:"mc", required:true,
+            prompt:{
+              en:"8. What was Chandragupta's method of ruling his empire?",
+              es:"8. ¿Cuál fue el método de gobierno de Chandragupta?",
+              sq:"8. Cila ishte mënyra e qeverisjes së Chandragupta-s?",
+              ar:"8. ما كانت طريقة حكم تشاندرا جوبتا لإمبراطوريته؟",
+              ko:"8. 찬드라굽타는 제국을 어떻게 통치했나요?"
+            },
+            choices:{
+              en:["Dividing it into regions and provinces","Appointing officials in each village","Collecting taxes on crops and goods","All of the above"],
+              es:["Dividirlo en regiones y provincias","Nombrar funcionarios en cada aldea","Cobrar impuestos sobre cultivos y bienes","Todas las anteriores"],
+              sq:["Duke e ndarë në rajone dhe provinca","Duke emëruar zyrtarë në çdo fshat","Duke mbledhur taksa për të mbjella dhe mallra","Të gjitha më sipër"],
+              ar:["تقسيمه إلى أقاليم ومحافظات","تعيين مسؤولين في كل قرية","جمع الضرائب على المحاصيل والبضائع","كل ما سبق"],
+              ko:["지역과 주(행정구역)로 나누기","각 마을에 관리 임명","농작물과 물품에 세금 부과","위의 모두"]
+            },
+            answerIndex:3
+          },
+          { id:"Q9", type:"mc", required:true,
+            prompt:{
+              en:"9. How did Chandragupta maintain connections with other regions?",
+              es:"9. ¿Cómo mantuvo Chandragupta conexiones con otras regiones?",
+              sq:"9. Si i mbajti Chandragupta lidhjet me rajonet e tjera?",
+              ar:"9. كيف حافظ تشاندرا جوبتا على الاتصال بالمناطق الأخرى؟",
+              ko:"9. 찬드라굽타는 다른 지역들과의 연결을 어떻게 유지했나요?"
+            },
+            choices:{
+              en:["Forming alliances with neighboring kingdoms","Sending envoys to other governments","Trading goods and resources","All of the above"],
+              es:["Formando alianzas con reinos vecinos","Enviando enviados a otros gobiernos","Comerciando bienes y recursos","Todas las anteriores"],
+              sq:["Duke bërë aleanca me mbretëri fqinje","Duke dërguar të dërguar","Duke tregtuar mallra dhe burime","Të gjitha më sipër"],
+              ar:["تكوين تحالفات مع الممالك المجاورة","إرسال مبعوثين لحكومات أخرى","تبادل السلع والموارد","كل ما سبق"],
+              ko:["주변 왕국과 동맹","사절을 다른 정부에 파견","물자와 자원 교역","위의 모두"]
+            },
+            answerIndex:3
+          },
+          { id:"Q10", type:"mc", required:true,
+            prompt:{
+              en:"10. How did Chandragupta ensure his safety from enemies?",
+              es:"10. ¿Cómo aseguró Chandragupta su seguridad contra enemigos?",
+              sq:"10. Si e siguroi Chandragupta sigurinë nga armiqtë?",
+              ar:"10. كيف ضمن تشاندرا جوبتا سلامته من الأعداء؟",
+              ko:"10. 찬드라굽타는 적들로부터 자신의 안전을 어떻게 지켰나요?"
+            },
+            choices:{
+              en:["Tasting his food for poison","Sleeping in a different bed every night","Hiring female warriors to guard his palace","All of the above"],
+              es:["Probando su comida por veneno","Durmiendo en una cama diferente cada noche","Contratando guerreras para proteger su palacio","Todas las anteriores"],
+              sq:["Duke provuar ushqimin për helm","Duke fjetur çdo natë në shtrat tjetër","Duke punësuar luftëtare për të ruajtur pallatin","Të gjitha më sipër"],
+              ar:["تذوق الطعام خوفًا من السم","النوم في سرير مختلف كل ليلة","توظيف محاربات لحراسة القصر","كل ما سبق"],
+              ko:["음식에 독이 있는지 먼저 맛보기","매일 다른 침대에서 자기","여전사를 고용해 궁전 경비","위의 모두"]
+            },
+            answerIndex:3
+          },
+        ]
+      },
+
+      {
+        id: "mc_11_15",
+        title: { en:"Multiple Choice (11–15)", es:"Opción múltiple (11–15)", sq:"Zgjedhje e shumëfishtë (11–15)", ar:"اختيار من متعدد (11–15)", ko:"객관식(11–15)" },
+        reading: {
+          en:"Finish the last multiple-choice set.",
+          es:"Termina el último grupo.",
+          sq:"Përfundo setin e fundit.",
+          ar:"أكمل المجموعة الأخيرة.",
+          ko:"마지막 객관식을 완료하세요."
+        },
+        questions: [
+          { id:"Q11", type:"mc", required:true,
+            prompt:{
+              en:"11. What percentage of crops were collected as tax by the Maurya empire?",
+              es:"11. ¿Qué porcentaje de cultivos se recolectaba como impuesto en el imperio Maurya?",
+              sq:"11. Çfarë përqindje e të korrave merrej si taksë nga Perandoria Maurya?",
+              ar:"11. ما نسبة المحاصيل التي كانت تُجمع كضريبة في إمبراطورية موريا؟",
+              ko:"11. 마우리아 제국은 농작물의 몇 %를 세금으로 거두었나요?"
+            },
+            choices:{
+              en:["10%","25%","50%","75%"],
+              es:["10%","25%","50%","75%"],
+              sq:["10%","25%","50%","75%"],
+              ar:["10%","25%","50%","75%"],
+              ko:["10%","25%","50%","75%"]
+            },
+            answerIndex:1
+          },
+          { id:"Q12", type:"mc", required:true,
+            prompt:{
+              en:"12. What type of workers collected taxes for the Maurya empire?",
+              es:"12. ¿Qué tipo de trabajadores recolectaban impuestos para el imperio Maurya?",
+              sq:"12. Çfarë lloj punëtorësh mblidhnin taksat për Perandorinë Maurya?",
+              ar:"12. ما نوع العمال الذين جمعوا الضرائب لإمبراطورية موريا؟",
+              ko:"12. 마우리아 제국에서 세금을 거둔 사람들은 누구였나요?"
+            },
+            choices:{
+              en:["Tax workers","Farmers","Bureaucrats","Envoys"],
+              es:["Trabajadores de impuestos","Agricultores","Burócratas","Enviados"],
+              sq:["Punëtorë taksash","Fermerë","Burokratë","Të dërguar"],
+              ar:["عمال الضرائب","المزارعون","البيروقراطيون","المبعوثون"],
+              ko:["세금 징수원","농부","관료","사절"]
+            },
+            answerIndex:0
+          },
+          { id:"Q13", type:"mc", required:true,
+            prompt:{
+              en:"13. Who wrote the book Arthashastra?",
+              es:"13. ¿Quién escribió el libro Arthashastra?",
+              sq:"13. Kush e shkroi librin Arthashastra?",
+              ar:"13. من كتب كتاب أرثاشاسترا؟",
+              ko:"13. 『아르타샤스트라』를 쓴 사람은 누구인가요?"
+            },
+            choices:{
+              en:["Chandragupta Maurya","Kautilya","Greek invaders","Magadha's royal family"],
+              es:["Chandragupta Maurya","Kautilya","Invasores griegos","Familia real de Magadha"],
+              sq:["Chandragupta Maurya","Kautilya","Pushtues grekë","Familja mbretërore e Magadhës"],
+              ar:["تشاندرا جوبتا موريا","كوتيليا","غزاة يونانيون","العائلة الملكية لماغادا"],
+              ko:["찬드라굽타 마우리아","카우틸리야","그리스 침략자","마가다 왕실"]
+            },
+            answerIndex:1
+          },
+          { id:"Q14", type:"mc", required:true,
+            prompt:{
+              en:"14. According to the Arthashastra, what was the primary duty of a king?",
+              es:"14. Según el Arthashastra, ¿cuál era el deber principal de un rey?",
+              sq:"14. Sipas Arthashastra-s, cili ishte detyra kryesore e mbretit?",
+              ar:"14. وفقًا للأرثاشاسترا، ما الواجب الأساسي للملك؟",
+              ko:"14. 『아르타샤스트라』에 따르면 왕의 가장 중요한 의무는 무엇이었나요?"
+            },
+            choices:{
+              en:["Protecting his subjects","Amassing wealth and power","Expanding the empire","Maintaining his own happiness"],
+              es:["Proteger a sus súbditos","Acumular riqueza y poder","Expandir el imperio","Mantener su propia felicidad"],
+              sq:["Të mbronte nënshtetasit","Të grumbullonte pasuri dhe pushtet","Të zgjeronte perandorinë","Të ruante lumturinë e vet"],
+              ar:["حماية رعاياه","جمع الثروة والسلطة","توسيع الإمبراطورية","الحفاظ على سعادته الشخصية"],
+              ko:["백성을 보호하기","부와 권력을 모으기","제국을 확장하기","자신의 행복 유지하기"]
+            },
+            answerIndex:0
+          },
+          { id:"Q15", type:"mc", required:true,
+            prompt:{
+              en:"15. What qualities did the Arthashastra recommend for a good king?",
+              es:"15. ¿Qué cualidades recomendaba el Arthashastra para un buen rey?",
+              sq:"15. Çfarë cilësish rekomandonte Arthashastra për një mbret të mirë?",
+              ar:"15. ما الصفات التي أوصى بها الأرثاشاسترا للملك الصالح؟",
+              ko:"15. 『아르타샤스트라』는 좋은 왕에게 어떤 자질을 권했나요?"
+            },
+            choices:{
+              en:["Self-control","Consultation with elders","Knowledge in all areas of learning","All of the above"],
+              es:["Autocontrol","Consultar con ancianos","Conocimiento en todas las áreas","Todas las anteriores"],
+              sq:["Vetëkontroll","Këshillim me pleqtë","Njohuri në të gjitha fushat","Të gjitha më sipër"],
+              ar:["ضبط النفس","التشاور مع الحكماء","المعرفة في مجالات التعلم","كل ما سبق"],
+              ko:["자기 통제","원로와 상의","다양한 분야의 지식","위의 모두"]
+            },
+            answerIndex:3
+          },
+        ]
+      },
+
+      {
+        id:"vocab_match",
+        title:{ en:"Vocabulary Match (Interactive)", es:"Vocabulario (Interactivo)", sq:"Përputhje fjalori (Interaktive)", ar:"مطابقة المفردات (تفاعلي)", ko:"어휘 매칭(인터랙티브)" },
+        reading:{
+          en:"Match each term to the correct definition.",
+          es:"Empareja cada término con la definición correcta.",
+          sq:"Përputh çdo term me përkufizimin e saktë.",
+          ar:"طابق كل مصطلح مع التعريف الصحيح.",
+          ko:"각 용어를 알맞은 정의와 연결하세요."
+        },
+        questions:[
+          { id:"V_MATCH", type:"match", required:true,
+            prompt:{
+              en:"Match the term with the definition.",
+              es:"Empareja el término con la definición.",
+              sq:"Përputh termin me përkufizimin.",
+              ar:"طابق المصطلح مع التعريف.",
+              ko:"용어와 정의를 매칭하세요."
+            },
+            columns:{
+              en:[
+                "A long-term plan for achieving a goal",
+                "A region with its own government",
+                "A system of offices that carries out government rules and regulations",
+                "People under rule",
+                "Journey with a purpose",
+                "Well-being, comfort, prosperity"
+              ],
+              es:[
+                "Un plan a largo plazo para lograr una meta",
+                "Una región con su propio gobierno",
+                "Un sistema de oficinas que ejecuta reglas y regulaciones",
+                "Personas bajo dominio",
+                "Viaje con un propósito",
+                "Bienestar, comodidad, prosperidad"
+              ],
+              sq:[
+                "Një plan afatgjatë për të arritur një qëllim",
+                "Një rajon me qeverinë e vet",
+                "Një sistem zyrash që zbaton rregulla dhe rregullore",
+                "Njerëzit nën sundim",
+                "Udhëtim me qëllim",
+                "Mirëqenie, rehati, begati"
+              ],
+              ar:[
+                "خطة طويلة المدى لتحقيق هدف",
+                "منطقة لها حكومتها الخاصة",
+                "نظام مكاتب ينفذ القواعد واللوائح",
+                "أشخاص تحت الحكم",
+                "رحلة لها هدف",
+                "رفاهية وراحة وازدهار"
+              ],
+              ko:[
+                "목표를 이루기 위한 장기 계획",
+                "자체 정부가 있는 지역",
+                "정부 규칙/규정을 실행하는 행정 체계",
+                "지배를 받는 사람들",
+                "목적이 있는 여행/파견",
+                "복지, 편안함, 번영"
+              ]
+            },
+            rows:[
+              { term:{en:"Strategy", es:"Estrategia", sq:"Strategji", ar:"استراتيجية", ko:"전략"}, correctIndex:0 },
+              { term:{en:"Subject", es:"Súbdito", sq:"Nënshtetas", ar:"رعية", ko:"백성/신하"}, correctIndex:3 },
+              { term:{en:"Province", es:"Provincia", sq:"Provincë", ar:"إقليم", ko:"주(행정구역)"}, correctIndex:1 },
+              { term:{en:"Welfare", es:"Bienestar", sq:"Mirëqenie", ar:"رفاهية", ko:"복지"}, correctIndex:5 },
+              { term:{en:"Bureaucracy", es:"Burocracia", sq:"Burokraci", ar:"بيروقراطية", ko:"관료제"}, correctIndex:2 },
+              { term:{en:"Mission", es:"Misión", sq:"Mision", ar:"مهمة", ko:"임무"}, correctIndex:4 },
+            ]
+          }
+        ]
+      },
+
+      {
+        id:"fill_blanks",
+        title:{ en:"Fill in the Blank (16–17)", es:"Completar (16–17)", sq:"Plotëso boshllëkun (16–17)", ar:"أكمل الفراغ (16–17)", ko:"빈칸 채우기(16–17)" },
+        reading:{
+          en:"Type the missing word(s).",
+          es:"Escribe la(s) palabra(s) que faltan.",
+          sq:"Shkruaj fjalën/fjalët që mungojnë.",
+          ar:"اكتب الكلمة/الكلمات الناقصة.",
+          ko:"빠진 단어를 입력하세요."
+        },
+        questions:[
+          { id:"F16", type:"blank", required:true,
+            prompt:{
+              en:"16. The information known about Chandragupta’s life comes primarily from ancient ________ and legends.",
+              es:"16. La información sobre la vida de Chandragupta proviene principalmente de ________ antiguos y leyendas.",
+              sq:"16. Informacioni për jetën e Chandragupta-s vjen kryesisht nga ________ të lashta dhe legjenda.",
+              ar:"16. المعلومات المعروفة عن حياة تشاندرا جوبتا تأتي أساسًا من ________ قديمة وأساطير.",
+              ko:"16. 찬드라굽타의 삶에 대한 정보는 주로 고대의 ________ 와 전설에서 온다."
+            },
+            answers:["writings","writing"]
+          },
+          { id:"F17", type:"blank", required:true,
+            prompt:{
+              en:"17. In order to keep rule, Chandragupta appointed officials to carry out the emperor’s ____________.",
+              es:"17. Para mantener el dominio, Chandragupta nombró funcionarios para llevar a cabo las ____________ del emperador.",
+              sq:"17. Për të ruajtur sundimin, Chandragupta emëroi zyrtarë për të zbatuar ____________ e perandorit.",
+              ar:"17. للحفاظ على الحكم، عيّن تشاندرا جوبتا مسؤولين لتنفيذ ____________ الإمبراطور.",
+              ko:"17. 통치를 유지하기 위해 찬드라굽타는 황제의 ____________ 을(를) 실행할 관리들을 임명했다."
+            },
+            answers:["orders","commands"]
+          },
+        ]
+      },
+
+      {
+        id:"interactive_no_video",
+        title:{ en:"Interactive Advisor Challenge", es:"Desafío del Consejero", sq:"Sfida e Këshilltarit", ar:"تحدي المستشار", ko:"조언자 챌린지" },
+        reading:{
+          en:"No videos. Choose the best response.",
+          es:"Sin videos. Elige la mejor respuesta.",
+          sq:"Pa video. Zgjidh përgjigjen më të mirë.",
+          ar:"بدون فيديو. اختر أفضل إجابة.",
+          ko:"영상 없음. 가장 좋은 답을 고르세요."
+        },
+        questions:[
+          { id:"I1", type:"branch", required:true,
+            prompt:{
+              en:"A local official is stealing tax money. What should you do FIRST?",
+              es:"Un funcionario local está robando impuestos. ¿Qué debes hacer PRIMERO?",
+              sq:"Një zyrtar lokal po vjedh para nga taksat. Çfarë duhet të bësh SË PARI?",
+              ar:"مسؤول محلي يسرق أموال الضرائب. ماذا تفعل أولاً؟",
+              ko:"지역 관리가 세금을 훔치고 있습니다. 가장 먼저 무엇을 해야 하나요?"
+            },
+            choices:{
+              en:["Investigate quietly and collect evidence","Ignore it","Punish the whole province immediately","Give the official more power"],
+              es:["Investigar en silencio y reunir evidencia","Ignorarlo","Castigar a toda la provincia inmediatamente","Dar más poder al funcionario"],
+              sq:["Të hetojë në heshtje dhe të mbledhë prova","Ta injorosh","Të ndëshkosh menjëherë gjithë provincën","T’i japësh më shumë pushtet zyrtarit"],
+              ar:["التحقيق بهدوء وجمع الأدلة","تجاهل الأمر","معاقبة الإقليم كله فورًا","إعطاء المسؤول المزيد من السلطة"],
+              ko:["조용히 조사하고 증거를 모은다","무시한다","즉시 주 전체를 처벌한다","그 관리에게 더 큰 권한을 준다"]
+            },
+            bestIndex:0
+          },
+          { id:"I2", type:"branch", required:true,
+            prompt:{
+              en:"A rumor says rebels are forming. Which tool helps most?",
+              es:"Un rumor dice que se están formando rebeldes. ¿Qué herramienta ayuda más?",
+              sq:"Një thashethem thotë se po formohen rebelë. Cili mjet ndihmon më shumë?",
+              ar:"هناك إشاعة بأن متمردين يتجمعون. أي أداة تساعد أكثر؟",
+              ko:"반란군이 모인다는 소문이 있습니다. 어떤 수단이 가장 도움이 되나요?"
+            },
+            choices:{
+              en:["Spies","No laws","Destroy roads","Do nothing"],
+              es:["Espías","Sin leyes","Destruir caminos","No hacer nada"],
+              sq:["Spiunë","Pa ligje","Shkatërro rrugët","Mos bëj asgjë"],
+              ar:["جواسيس","لا قوانين","تدمير الطرق","لا تفعل شيئًا"],
+              ko:["스파이","법을 없앤다","도로를 파괴한다","아무것도 하지 않는다"]
+            },
+            bestIndex:0
+          },
+        ]
+      },
+
+      {
+        id:"short",
+        title:{ en:"Short Answer (Teacher checks)", es:"Respuesta corta (Revisión del maestro)", sq:"Përgjigje e shkurtër (mësuesi kontrollon)", ar:"إجابة قصيرة (يراجعها المعلم)", ko:"서술형(교사 확인)" },
+        reading:{
+          en:"Answer in 1–3 sentences. Type OR use the mic.",
+          es:"Responde en 1–3 oraciones. Escribe O usa el mic.",
+          sq:"Përgjigju me 1–3 fjali. Shkruaj OSE përdor mic.",
+          ar:"أجب بـ 1–3 جمل. اكتب أو استخدم الميكروفون.",
+          ko:"1~3문장으로 답하세요. 입력 또는 마이크 사용."
+        },
+        questions:[
+          { id:"SA1", type:"short", required:true,
+            prompt:{
+              en:"How does the author describe Chandragupta's early life and its significance in shaping his future as a leader?",
+              es:"¿Cómo describe el autor la vida temprana de Chandragupta y por qué fue importante para su futuro como líder?",
+              sq:"Si e përshkruan autori jetën e hershme të Chandragupta-s dhe pse ishte e rëndësishme për të ardhmen e tij si udhëheqës?",
+              ar:"كيف يصف الكاتب حياة تشاندرا جوبتا المبكرة ولماذا كانت مهمة لمستقبله كقائد؟",
+              ko:"저자는 찬드라굽타의 어린 시절을 어떻게 설명하며, 그것이 미래의 지도자로서 어떤 의미가 있다고 하나요?"
+            }
+          },
+          { id:"SA2", type:"short", required:true,
+            prompt:{
+              en:"What is the main idea of the above text?",
+              es:"¿Cuál es la idea principal del texto?",
+              sq:"Cila është ideja kryesore e tekstit?",
+              ar:"ما الفكرة الرئيسية للنص؟",
+              ko:"위 글의 중심 내용(주제)은 무엇인가요?"
+            }
+          },
+        ]
+      },
+    ];
+
+    const STORAGE_KEY = "T4L5_BossBattle_Cert_SaveLoad_multilang_v2";
+    const state = { lang:"en", step:0, answers:{}, reading:null, recognizing:false };
+
+    const $ = (s)=>document.querySelector(s);
+    const ui = ()=>UI[state.lang];
+
+    function applyLangMeta(){
+      const meta = LANG_META[state.lang] || LANG_META.en;
+      document.documentElement.lang = meta.htmlLang;
+      document.documentElement.dir = meta.dir;
+    }
+
+    function applyStyles(){
+      const fm = $("#fontMode").value;
+      document.documentElement.style.setProperty("--font",
+        fm==="sys" ? "system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif"
+                   : `"OpenDyslexic","Lexend","Atkinson Hyperlegible","Verdana","Arial",sans-serif`
+      );
+      document.documentElement.style.setProperty("--base", $("#size").value+"px");
+      document.documentElement.style.setProperty("--lh", (Number($("#spacing").value)/10).toFixed(2));
+    }
+
+    function stopSpeak(){
+      if("speechSynthesis" in window) speechSynthesis.cancel();
+      state.reading = null;
+    }
+
+    function speak(text){
+      stopSpeak();
+      if(!("speechSynthesis" in window)) return;
+      const meta = LANG_META[state.lang] || LANG_META.en;
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.95;
+      u.lang = meta.tts;
+      state.reading = u;
+      speechSynthesis.speak(u);
+    }
+
+    function getSR(){
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!SR) return null;
+      const r = new SR();
+      const meta = LANG_META[state.lang] || LANG_META.en;
+      r.lang = meta.tts;
+      r.interimResults = true;
+      r.continuous = true;
+      return r;
+    }
+
+    function allRequiredKeys(){
+      const keys = [];
+      for(const step of STEPS){
+        for(const q of step.questions){
+          if(q.required) keys.push(q.id);
+          if(q.type==="match"){
+            q.rows.forEach((_,i)=>keys.push(`${q.id}__${i}`));
+          }
+        }
+      }
+      return keys;
+    }
+
+    function isAnswered(key){
+      const v = state.answers[key];
+      return v !== undefined && v !== null && String(v).trim() !== "";
+    }
+
+    function percent(){
+      const req = allRequiredKeys();
+      const done = req.filter(isAnswered).length;
+      return Math.round((done/req.length)*100);
+    }
+
+    function normalize(s){ return String(s??"").trim().toLowerCase(); }
+
+    function grade(){
+      let score=0, max=0;
+      for(const step of STEPS){
+        for(const q of step.questions){
+          if(q.type==="mc"){
+            max++;
+            if(Number(state.answers[q.id])===q.answerIndex) score++;
+          }
+          if(q.type==="match"){
+            q.rows.forEach((row,i)=>{
+              max++;
+              if(Number(state.answers[`${q.id}__${i}`])===row.correctIndex) score++;
+            });
+          }
+          if(q.type==="blank"){
+            max++;
+            const v = normalize(state.answers[q.id]);
+            const ok = (q.answers||[]).some(a=>normalize(a)===v);
+            if(ok) score++;
+          }
+          if(q.type==="branch"){
+            max++;
+            if(Number(state.answers[q.id])===q.bestIndex) score++;
+          }
+        }
+      }
+      return {score,max};
+    }
+
+    function letterGrade(score, max){
+      if(max<=0) return "—";
+      const pct = (score/max)*100;
+      if(pct>=90) return "A";
+      if(pct>=80) return "B";
+      if(pct>=70) return "C";
+      if(pct>=60) return "D";
+      return "F";
+    }
+
+    // ✅ NEW: build step read-aloud text including question prompts + choices
+    function buildStepReadText(step){
+      const parts = [];
+      parts.push(step.title[state.lang] || step.title.en || "");
+      parts.push(step.reading[state.lang] || step.reading.en || "");
+
+      for(const q of step.questions){
+        const prompt = (q.prompt && (q.prompt[state.lang] || q.prompt.en)) || "";
+        if(prompt) parts.push(prompt);
+
+        if(q.type==="mc" || q.type==="branch"){
+          const choices = (q.choices && (q.choices[state.lang] || q.choices.en)) || [];
+          choices.forEach((c, i)=> parts.push(`${i+1}. ${c}`));
+        }
+
+        if(q.type==="match"){
+          const cols = (q.columns && (q.columns[state.lang] || q.columns.en)) || [];
+          q.rows.forEach((row)=>{
+            parts.push(`${row.term[state.lang] || row.term.en}.`);
+          });
+          parts.push(cols.join(". "));
+        }
+      }
+
+      return parts.filter(Boolean).join(". ");
+    }
+
+    function buildQuestionReadText(q){
+      const parts = [];
+      const prompt = (q.prompt && (q.prompt[state.lang] || q.prompt.en)) || "";
+      if(prompt) parts.push(prompt);
+      if(q.type==="mc" || q.type==="branch"){
+        const choices = (q.choices && (q.choices[state.lang] || q.choices.en)) || [];
+        choices.forEach((c,i)=> parts.push(`${i+1}. ${c}`));
+      }
+      return parts.filter(Boolean).join(". ");
+    }
+
+    function setHeaderText(){
+      $("#title").textContent = ui().title;
+      $("#subtitle").textContent = ui().subtitle;
+
+      $("#langLabel").textContent = ui().language;
+      $("#fontLabel").textContent = ui().font;
+      $("#sizeLabel").textContent = ui().size;
+      $("#spacingLabel").textContent = ui().spacing;
+      $("#focusLabel").textContent = ui().focus;
+      $("#contrastLabel").textContent = ui().contrast;
+      $("#voiceLabel").textContent = ui().voice;
+      $("#voiceNote").innerHTML = ui().voiceNote;
+      $("#progressLabel").textContent = ui().progress;
+      $("#allStepsHint").textContent = ui().hint;
+
+      $("#turnInBox").innerHTML = ui().turnIn;
+
+      $("#finishTitle").textContent = ui().finishTitle;
+      $("#saveBtn").textContent = ui().save;
+      $("#loadBtn").textContent = ui().load;
+      $("#resetBtn").textContent = ui().resetBtn;
+      $("#certBtn").textContent = ui().cert;
+      $("#copyEmailBtn").textContent = ui().copyEmail;
+      $("#saveHint").textContent = ui().saveHint;
+    }
+
+    function autosave(){
+      try{
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ lang:state.lang, step:state.step, answers:state.answers }));
+      }catch(e){}
+    }
+
+    function save(){
+      autosave();
+      $("#finishMsg").textContent = ui().saved;
+    }
+
+    function load(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      try{
+        const d = JSON.parse(raw);
+        state.lang = d.lang || "en";
+        state.step = d.step || 0;
+        state.answers = d.answers || {};
+        $("#lang").value = state.lang;
+        applyLangMeta();
+        setHeaderText();
+        render();
+        $("#finishMsg").textContent = ui().loaded;
+      }catch(e){}
+    }
+
+    function resetAll(){
+      stopSpeak();
+      state.step=0;
+      state.answers={};
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+      $("#finishMsg").textContent = ui().reset;
+    }
+
+    function simpleCode(){
+      const name = `${state.answers.firstName||""}${state.answers.lastName||""}${state.answers.hour||""}`;
+      const stamp = Date.now().toString();
+      let h=0;
+      for(const ch of (name+stamp)) h = ((h<<5)-h) + ch.charCodeAt(0), h|=0;
+      return Math.abs(h).toString(36).toUpperCase();
+    }
+
+    function openCertificate(){
+      const g = grade();
+      const lg = letterGrade(g.score, g.max);
+      const fn = (state.answers.firstName||"").trim();
+      const ln = (state.answers.lastName||"").trim();
+      const hour = (state.answers.hour||"").trim();
+      const name = `${fn} ${ln}`.trim() || "Student";
+      const dateStr = new Date().toLocaleString();
+      const code = simpleCode();
+
+      const w = window.open("", "_blank");
+      const css = `
+        <style>
+          body{font-family: Arial, sans-serif; margin:0; padding:28px; background:#fff; color:#111;}
+          .cert{border:10px solid #2b6cb0; padding:26px; border-radius:14px;}
+          h1{margin:0; font-size:28px; letter-spacing:.5px;}
+          .line{margin-top:14px; font-size:16px;}
+          .name{margin-top:10px; font-size:26px; font-weight:700;}
+          .small{color:#444; font-size:14px; margin-top:10px;}
+          .meta{margin-top:16px; padding:12px; border:1px solid #ddd; border-radius:10px; background:#fafafa;}
+          .btnRow{margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;}
+          button{padding:10px 12px; border:1px solid #ddd; border-radius:10px; background:#2b6cb0; color:#fff; cursor:pointer; font-size:14px;}
+          .ghost{background:#fff; color:#111;}
+          @media print { .btnRow{display:none;} body{padding:0;} .cert{border-radius:0;} }
+        </style>
+      `;
+
+      const html = `
+        <!doctype html><html><head><meta charset="utf-8"><title>Certificate</title>${css}</head>
+        <body>
+          <div class="cert">
+            <h1>Certificate of Completion</h1>
+            <div class="line">This certificate verifies that</div>
+            <div class="name">${name}</div>
+            <div class="line">completed the Boss Battle assessment:</div>
+            <div class="line"><strong>Chandragupta & Kautilya (Mauryan Empire)</strong></div>
+
+            <div class="meta">
+              <div><strong>Result: ${g.score}/${g.max} correct • Grade: ${lg}</strong></div>
+              <div class="small">Hour: ${hour || "—"}</div>
+              <div class="small">Date: ${dateStr}</div>
+              <div class="small">Verification Code: ${code}</div>
+            </div>
+
+            <div class="small" style="margin-top:12px;">To save: Press Ctrl+P (or Print) → Save as PDF.</div>
+
+            <div class="btnRow">
+              <button onclick="window.print()">Print / Save as PDF</button>
+              <button class="ghost" onclick="navigator.clipboard.writeText('${code}')">Copy Code</button>
+            </div>
+          </div>
+        </body></html>
+      `;
+
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+      w.focus();
+    }
+
+    async function copyEmailText(){
+      const g = grade();
+      const lg = letterGrade(g.score, g.max);
+      const fn = (state.answers.firstName||"").trim();
+      const ln = (state.answers.lastName||"").trim();
+      const hour = (state.answers.hour||"").trim();
+      const name = `${fn} ${ln}`.trim() || "Student";
+
+      const txt = ui().emailTemplate(name, hour, g.score, g.max, lg);
+
+      try{
+        await navigator.clipboard.writeText(txt);
+        $("#finishMsg").textContent = "Copied. Paste into an email and add your Drive link.";
+      }catch(e){
+        alert("Copy blocked. Copy manually:\n\n"+txt);
+      }
+    }
+
+    function sync(){
+      const p = percent();
+      $("#pct").textContent = p + "%";
+      $("#bar").value = p;
+
+      const g = grade();
+      const lg = letterGrade(g.score, g.max);
+
+      $("#scorePill").textContent = ui().score(g.score,g.max);
+      $("#correctPill").textContent = ui().correct(g.score,g.max);
+      $("#gradePill").textContent = ui().letter(lg);
+
+      const ready = allRequiredKeys().every(isAnswered);
+      $("#certBtn").disabled = !ready;
+      $("#copyEmailBtn").disabled = !ready;
+
+      $("#finishMsg").textContent = ready ? ui().ready : ui().notReady;
+
+      document.querySelectorAll(".step").forEach((el,i)=>{
+        el.dataset.active = (i===state.step) ? "true" : "false";
+      });
+
+      autosave();
+    }
+
+    function render(){
+      setHeaderText();
+
+      const host = $("#steps");
+      host.innerHTML = "";
+
+      STEPS.forEach((step, idx)=>{
+        const card = document.createElement("section");
+        card.className="card step";
+        card.dataset.active = (idx===state.step) ? "true" : "false";
+
+        const top = document.createElement("div");
+        top.className="row";
+        top.style.justifyContent="space-between";
+        top.style.alignItems="flex-start";
+
+        const h2 = document.createElement("h2");
+        h2.textContent = step.title[state.lang] || step.title.en;
+
+        const tools = document.createElement("div");
+        tools.className="row";
+
+        // ✅ reads the ENTIRE step: directions + all questions + choices
+        const readBtn = document.createElement("button");
+        readBtn.className="btn small";
+        readBtn.type="button";
+        readBtn.textContent = ui().readStep;
+        readBtn.onclick = ()=>speak(buildStepReadText(step));
+
+        const stopBtn = document.createElement("button");
+        stopBtn.className="btn small";
+        stopBtn.type="button";
+        stopBtn.textContent = ui().stop;
+        stopBtn.onclick = stopSpeak;
+
+        tools.append(readBtn, stopBtn);
+        top.append(h2, tools);
+
+        const chunk = document.createElement("div");
+        chunk.className="chunk";
+        chunk.textContent = step.reading[state.lang] || step.reading.en;
+
+        card.append(top, chunk);
+
+        step.questions.forEach((q)=>{
+          const wrap = document.createElement("div");
+          wrap.className="q";
+          wrap.id = q.id;
+
+          const qTop = document.createElement("div");
+          qTop.className = "qTop";
+
+          const prompt = document.createElement("div");
+          prompt.innerHTML = `<strong>${(q.prompt && (q.prompt[state.lang] || q.prompt.en)) || ""}</strong>`;
+
+          const qBtns = document.createElement("div");
+          qBtns.className = "row";
+
+          // ✅ per-question read button
+          const readQBtn = document.createElement("button");
+          readQBtn.type="button";
+          readQBtn.className="btn icon";
+          readQBtn.title = ui().readQ;
+          readQBtn.textContent = "🔊";
+          readQBtn.onclick = ()=>speak(buildQuestionReadText(q));
+
+          qBtns.append(readQBtn);
+          qTop.append(prompt, qBtns);
+          wrap.append(qTop);
+
+          if(q.type==="text"){
+            const inp = document.createElement("input");
+            inp.type="text";
+            inp.value = state.answers[q.id] || "";
+            inp.placeholder = ui().type;
+            inp.oninput = ()=>{ state.answers[q.id]=inp.value; sync(); };
+            wrap.append(inp);
+          }
+
+          if(q.type==="select"){
+            const sel = document.createElement("select");
+            const ph = document.createElement("option");
+            ph.value=""; ph.textContent="—";
+            sel.append(ph);
+            q.options.forEach(opt=>{
+              const o=document.createElement("option");
+              o.value=opt; o.textContent=opt;
+              sel.append(o);
+            });
+            sel.value = state.answers[q.id] || "";
+            sel.onchange = ()=>{ state.answers[q.id]=sel.value; sync(); };
+            wrap.append(sel);
+          }
+
+          if(q.type==="mc" || q.type==="branch"){
+            const box = document.createElement("div");
+            box.className="choices";
+            const choices = (q.choices && (q.choices[state.lang] || q.choices.en)) || [];
+            choices.forEach((c,i)=>{
+              const lab = document.createElement("label");
+              lab.className="choice";
+              const r = document.createElement("input");
+              r.type="radio"; r.name=q.id; r.value=i;
+              r.checked = String(state.answers[q.id])===String(i);
+              r.onchange = ()=>{ state.answers[q.id]=i; sync(); };
+              const s=document.createElement("span");
+              s.textContent=c;
+              lab.append(r,s);
+              box.append(lab);
+            });
+            wrap.append(box);
+          }
+
+          if(q.type==="match"){
+            const cols = (q.columns && (q.columns[state.lang] || q.columns.en)) || [];
+            q.rows.forEach((row,i)=>{
+              const line=document.createElement("div");
+              line.style.marginTop="10px";
+              line.style.display="grid";
+              line.style.gridTemplateColumns="1fr 2fr";
+              line.style.gap="10px";
+              line.style.alignItems="center";
+
+              const term=document.createElement("div");
+              term.innerHTML = `<span class="pill">${row.term[state.lang] || row.term.en}</span>`;
+
+              const sel=document.createElement("select");
+              const ph=document.createElement("option");
+              ph.value=""; ph.textContent="—";
+              sel.append(ph);
+
+              cols.forEach((col, idx2)=>{
+                const o=document.createElement("option");
+                o.value=idx2;
+                o.textContent=col;
+                sel.append(o);
+              });
+
+              const key = `${q.id}__${i}`;
+              sel.value = state.answers[key] ?? "";
+              sel.onchange = ()=>{ state.answers[key]=sel.value; sync(); };
+
+              line.append(term, sel);
+              wrap.append(line);
+            });
+
+            const allChosen = q.rows.every((_,i)=>isAnswered(`${q.id}__${i}`));
+            state.answers[q.id] = allChosen ? "done" : "";
+          }
+
+          if(q.type==="blank"){
+            const inp = document.createElement("input");
+            inp.type="text";
+            inp.placeholder = ui().type;
+            inp.value = state.answers[q.id] || "";
+            inp.oninput = ()=>{ state.answers[q.id]=inp.value; sync(); };
+            wrap.append(inp);
+          }
+
+          if(q.type==="short"){
+            const ta=document.createElement("textarea");
+            ta.placeholder = ui().type;
+            ta.value = state.answers[q.id] || "";
+            ta.oninput = ()=>{ state.answers[q.id]=ta.value; sync(); };
+
+            const micRow=document.createElement("div");
+            micRow.className="navRow";
+
+            const micBtn=document.createElement("button");
+            micBtn.type="button";
+            micBtn.className="btn small";
+            micBtn.textContent = ui().mic;
+
+            let rec=null;
+
+            micBtn.onclick = ()=>{
+              const SR = getSR();
+              if(!SR){
+                alert(ui().needChrome);
+                return;
+              }
+              if(state.recognizing){
+                state.recognizing=false;
+                micBtn.textContent=ui().mic;
+                try{ rec && rec.stop(); }catch(e){}
+                return;
+              }
+              rec=SR;
+              state.recognizing=true;
+              micBtn.textContent=ui().micStop;
+
+              rec.onresult = (event)=>{
+                let finalText="";
+                for(let i=event.resultIndex;i<event.results.length;i++){
+                  const tx=event.results[i][0].transcript;
+                  if(event.results[i].isFinal) finalText += tx + " ";
+                }
+                if(finalText.trim()){
+                  ta.value = (ta.value.trim()? ta.value.trim()+" " : "") + finalText.trim();
+                  state.answers[q.id]=ta.value;
+                  sync();
+                }
+              };
+              rec.onerror = ()=>{ state.recognizing=false; micBtn.textContent=ui().mic; };
+              rec.onend   = ()=>{ state.recognizing=false; micBtn.textContent=ui().mic; };
+
+              try{ rec.start(); }catch(e){ state.recognizing=false; micBtn.textContent=ui().mic; }
+            };
+
+            micRow.append(micBtn);
+            wrap.append(ta, micRow);
+          }
+
+          card.append(wrap);
+        });
+
+        const nav=document.createElement("div");
+        nav.className="navRow";
+
+        const back=document.createElement("button");
+        back.className="btn";
+        back.type="button";
+        back.textContent=ui().back;
+        back.disabled = idx===0;
+        back.onclick = ()=>{ state.step=Math.max(0,state.step-1); sync(); window.scrollTo({top:0,behavior:"smooth"}); };
+
+        const next=document.createElement("button");
+        next.className="btn primary";
+        next.type="button";
+        next.textContent=ui().next;
+        next.disabled = idx===STEPS.length-1;
+        next.onclick = ()=>{ state.step=Math.min(STEPS.length-1,state.step+1); sync(); window.scrollTo({top:0,behavior:"smooth"}); };
+
+        nav.append(back,next);
+        card.append(nav);
+
+        host.append(card);
+      });
+
+      sync();
+    }
+
+    function init(){
+      $("#lang").addEventListener("change", ()=>{
+        state.lang = $("#lang").value;
+        applyLangMeta();
+        render();
+      });
+
+      $("#fontMode").addEventListener("change", applyStyles);
+      $("#size").addEventListener("input", applyStyles);
+      $("#spacing").addEventListener("input", applyStyles);
+
+      $("#focusBtn").onclick = ()=>{
+        const on = document.body.getAttribute("data-focus")==="on";
+        document.body.setAttribute("data-focus", on ? "off" : "on");
+        $("#focusBtn").setAttribute("aria-pressed", (!on).toString());
+        $("#focusBtn").textContent = (!on) ? "On" : "Off";
+      };
+
+      $("#contrastBtn").onclick = ()=>{
+        const c = document.body.getAttribute("data-theme")==="contrast";
+        document.body.setAttribute("data-theme", c ? "paper" : "contrast");
+        $("#contrastBtn").setAttribute("aria-pressed", (!c).toString());
+        $("#contrastBtn").textContent = (!c) ? "On" : "Off";
+      };
+
+      $("#saveBtn").onclick = save;
+      $("#loadBtn").onclick = load;
+      $("#resetBtn").onclick = resetAll;
+
+      $("#certBtn").onclick = openCertificate;
+      $("#copyEmailBtn").onclick = copyEmailText;
+
+      applyLangMeta();
+      applyStyles();
+      render();
+      load(); // silent load if present
+    }
+
+    init();
+  </script>
+</body>
+</html>
